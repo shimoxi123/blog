@@ -28,14 +28,52 @@ hasCJKLanguage = true
 copyright = "石墨烯积木"
 # whether to use robots.txt
 enableRobotsTXT = true
-# whether to use git commit log
+# Whether to use git commit log.
 enableGitInfo = true
-# whether to use emoji code
+# Whether to use emoji code.
 enableEmoji = true
-# the main sections of a site
-# if set, the MainSections method on the Site object returns the given sections,
+# The capitalization rules to follow.
+# Available values: ["ap", "chicago", "go", "firstupper", "none"]
+titleCaseStyle = "ap"
+# Whether to capitalize automatic list titles.
+capitalizeListTitles = false
+# The main sections of a site.
+# If set, the MainSections method on the Site object returns the given sections,
 # otherwise it returns the section with the most pages.
 # mainSections = ["posts"]
+# The editor to use when creating new content.
+# newContentEditor = "code"
+# Ignore some build warnings and errors.
+# Only messages logged with a message ID (`warnidf` / `erroridf`) can be ignored here.
+# See: https://gohugo.io/functions/fmt/warnidf/ | https://gohugo.io/functions/fmt/erroridf/
+# Available values:
+#   FixIt message IDs:
+#     "error-get-remote-json"            - failed to get remote JSON
+#     "v1-deprecated-codeblock-attr"     - deprecated code block attributes
+#     "v1-deprecated-file-tree-attr"     - deprecated file-tree code block attributes
+#     "v1-deprecated-file-tree-param"    - deprecated file-tree shortcode parameters
+#     "v1-deprecated-json-viewer-attr"   - deprecated JSON viewer code block attributes
+#     "v1-deprecated-toggle-attr"        - deprecated toggle code block attributes
+#     "warning-dev-env"                  - development environment (non-production)
+#     "warning-dev-version"              - development version of FixIt
+#     "warning-encryption"               - encrypted pages require decryption
+#     "warning-file-tree"                - file-tree data file or root path not found
+#     "warning-link-check"               - external link check failed
+#     "warning-pagefind"                 - Pagefind search index not found
+#     "warning-remote-image"             - failed to get remote image
+#     "warning-watermark-config"         - watermark `image` or `text` not configured
+#     "warning-watermark-font"           - watermark font not found or CJK font missing
+#     "warning-watermark-image"          - watermark image not found
+#   Hugo message IDs:
+#     "err-youtube-remote"               - youtube shortcode failed to retrieve remote data
+#     "shortcode-vimeo-simple"           - vimeo_simple shortcode failed to retrieve remote data
+#     "shortcode-x-getremote"            - x shortcode failed to retrieve remote data
+#     "shortcode-x-simple-getremote"     - x_simple shortcode failed to retrieve remote data
+#     "warning-goldmark-raw-html"        - raw HTML omitted while rendering
+#     "warning-home-page-is-leaf-bundle" - home page treated as a leaf bundle
+#     "warning-partial-superfluous-prefix" - superfluous "partials/" prefix in partial call
+#     "warning-rendershortcodes-in-html" - .RenderShortcodes detected inside HTML block
+ignoreLogs = []
 
 # -------------------------------------------------------------------------------------
 # Front Matter Configuration
@@ -82,13 +120,17 @@ hint = "photo"
 [[menus.main]]
 identifier = "posts"
 parent = ""
+# You can add extra information before the name (HTML format is supported), such as icons.
 pre = ""
+# You can add extra information after the name (HTML format is supported), such as icons.
 post = ""
 name = "文章"
 url = ""
+# Title will be shown when you hover on this menu link.
 title = ""
 weight = 1
 
+# Add user-defined content to menu items.
 [menus.main.params]
 icon = "fa-solid fa-book"
 
@@ -145,6 +187,52 @@ weight = 3
 icon = "fa-solid fa-tags"
 
 [[menus.main]]
+identifier = "GongJu"
+parent = ""
+pre = ""
+post = ""
+name = "工具"
+url = ""
+title = "一些在线小工具"
+weight = 4
+
+[[menus.main]]
+identifier = "linux-cmd"
+parent = "GongJu"
+pre = ""
+post = ""
+name = "Linux命令查询"
+url = "https://linux.san3.cn"
+title = ""
+weight = 4
+
+[[menus.main]]
+identifier = "YouXiang"
+parent = "GongJu"
+pre = ""
+post = ""
+name = "临时邮箱"
+url = "https://e.shimoxi.qzz.io"
+title = ""
+weight = 4
+
+[menus.main.params]
+icon = "fa-solid fa-terminal"
+
+[[menus.main]]
+identifier = "vim-practice"
+parent = "GongJu"
+pre = ""
+post = ""
+name = "Vim练习"
+url = "https://vim.san3.cn"
+title = ""
+weight = 6
+
+[menus.main.params]
+icon = "fa-solid fa-keyboard"
+
+[[menus.main]]
 identifier = "friends"
 parent = ""
 pre = ""
@@ -152,40 +240,38 @@ post = ""
 name = "友链"
 url = "/friends/"
 title = ""
-weight = 2
+weight = 7
 
 [menus.main.params]
 icon = "fa-solid fa-user-group"
 
 [[menus.main]]
-identifier = "linux-cmd"
+identifier = "ai-posts"
 parent = ""
 pre = ""
 post = ""
-name = "Linux命令查询"
-url = "https://linux.san3.cn"
-title = ""
-weight = 3
+name = "AI 文章"
+url = "/ai/"
+title = "由AI生成的文章"
+weight = 8
 
 [menus.main.params]
-icon = "fa-solid fa-terminal"
+icon = "fa-solid fa-robot"
 
 [[menus.main]]
-identifier = "vim-practice"
+identifier = "about"
 parent = ""
-pre = ""
-post = ""
-name = "Vim练习"
-url = "https://vim.san3.cn"
-title = ""
-weight = 4
+name = "关于我"
+url = "/about/"
+title = "关于我和这个站点"
+weight = 9
 
 [menus.main.params]
-icon = "fa-solid fa-keyboard"
+icon = "fa-solid fa-user"
 
 # -------------------------------------------------------------------------------------
 # Related content Configuration
-# See: https://gohugo.io/content-management/related-content/
+# See: https://gohugo.io/configuration/related-content/
 # -------------------------------------------------------------------------------------
 
 [related]
@@ -234,8 +320,7 @@ weight = 80
 [module]
 
 [module.hugoVersion]
-extended = true
-min = "0.161.0"
+min = "0.166.0"
 
 # -------------------------------------------------------------------------------------
 # Markup Configuration
@@ -245,7 +330,8 @@ min = "0.161.0"
 [markup]
 _merge = "shallow"
 
-# Syntax Highlighting (https://gohugo.io/content-management/syntax-highlighting)
+# Syntax highlighting.
+# See: [Syntax Highlighting](https://gohugo.io/content-management/syntax-highlighting)
 [markup.highlight]
 # ~~~~~~~~~~ necessary configurations ~~~~~~~~~~
 # https://github.com/hugo-fixit/FixIt/issues/43
@@ -257,8 +343,8 @@ guessSyntax = true
 lineNos = true
 lineNumbersInTable = true
 
-# Goldmark is from Hugo 0.60 the default library used for Markdown
-# See: https://gohugo.io/configuration/markup/#goldmark
+# Goldmark is from Hugo 0.60 the default library used for Markdown.
+# See: [Goldmark](https://gohugo.io/configuration/markup/#goldmark)
 [markup.goldmark]
 duplicateResourceFiles = false
 
@@ -324,13 +410,13 @@ title = true
 
 [markup.goldmark.renderer]
 hardWraps = false
-# whether to use HTML tags directly in the document
+# Whether to use HTML tags directly in the document.
 unsafe = true
 xhtml = false
 
 # -------------------------------------------------------------------------------------
 # Sitemap Configuration
-# See: https://gohugo.io/templates/sitemap/#configuration
+# See: https://gohugo.io/configuration/sitemap/
 # -------------------------------------------------------------------------------------
 
 [sitemap]
@@ -385,7 +471,7 @@ privacyEnhanced = true
 
 [outputFormats]
 
-# FixIt 0.3.0 | NEW Options to make output /archives/index.html file
+# Options to make output /archives/index.html file
 [outputFormats.archives]
 path = "archives"
 baseName = "index"
@@ -395,7 +481,7 @@ isHTML = true
 permalinkable = true
 notAlternative = true
 
-# FixIt 0.3.0 | NEW Options to make output /offline/index.html file
+# Options to make output /offline/index.html file
 [outputFormats.offline]
 path = "offline"
 baseName = "index"
@@ -405,7 +491,17 @@ isHTML = true
 permalinkable = true
 notAlternative = true
 
-# FixIt 0.3.0 | NEW Options to make output readme.md file
+# Options to make output /link/index.html file
+[outputFormats.link]
+path = "link"
+baseName = "index"
+mediaType = "text/html"
+isPlainText = false
+isHTML = true
+permalinkable = true
+notAlternative = true
+
+# Options to make output readme.md file
 [outputFormats.readme]
 baseName = "readme"
 mediaType = "text/markdown"
@@ -413,7 +509,7 @@ isPlainText = true
 isHTML = false
 notAlternative = true
 
-# FixIt 0.3.0 | CHANGED Options to make output baidu_urls.txt file
+# Options to make output baidu_urls.txt file
 [outputFormats.baidu_urls]
 baseName = "baidu_urls"
 mediaType = "text/plain"
@@ -421,7 +517,7 @@ isPlainText = true
 isHTML = false
 notAlternative = true
 
-# FixIt 0.3.10 | NEW Options to make output search.json file
+# Options to make output search.json file
 [outputFormats.search]
 baseName = "search"
 mediaType = "application/json"
@@ -437,6 +533,15 @@ mediaType = "application/manifest+json"
 rel = "manifest"
 isPlainText = true
 isHTML = false
+
+# Options to make output llms.txt file (AI-friendly site map).
+# Add "llms" to home outputs to enable.
+[outputFormats.llms]
+baseName = "llms"
+mediaType = "text/plain"
+isPlainText = true
+isHTML = false
+notAlternative = true
 
 # -------------------------------------------------------------------------------------
 # Output Configuration
@@ -572,27 +677,703 @@ end_flag = ""
 # FixIt 0.2.18 | NEW whether to enable instant.page
 instant_page = true
 # FixIt 0.3.0 | NEW whether to enable collection list at the sidebar
-collection_list = true
+collection_list = false
 # FixIt 0.3.0 | NEW whether to enable collection navigation at the end of the post
 collection_navigation = false
-
-[params.robots]
-allow_crawlers = true
 
 # Author Configuration
 [params.author]
 name = "石墨烯积木"
-email = "boke@dpdns.org"
+email = "shimoxijimu@163.com"
 link = "https://www.san3.cn"
 avatar = "https://img.san3.cn/logo.webp"
 
-# FixIt 0.2.14 | NEW whether to add external Icon for external links automatically
+# Link configuration.
 [params.link]
+# Whether to add external icon for external links automatically.
 external_icon = true
 
-# FixIt 0.3.0 | NEW public Git repository information only then enableGitInfo is true
+# External link guard configuration.
+[params.link.guard]
+enable = false
+# External link guard mode.
+# Available values: ["modal", "redirect"].
+# In "modal" mode, a dialog will pop up to ask for confirmation when users click external links.
+# In "redirect" mode, users will be redirected to an intermediate page before visiting external links.
+mode = "modal"
+# Allowed domains (exact host or parent domain) will skip confirmation.
+allow_domains = []
+
+# Image configuration.
+# Combined with Hugo's image processing option `imaging` for image optimisation.
+[params.image]
+# Cache remote images for better optimisations.
+cache_remote = true
+# Image resizing and optimisation (may slow builds).
+optimise = true
+# A list of image file names or patterns to exclude from optimisation.
+# Example: `["no-optimize.jpg", "*.tiff", "images/exclude-*.webp"]`
+black_list = ["*yt-blog.top*"]
+
+# Image watermark configuration.
+# Applied to content images and featured images. Enabling the watermark
+# triggers image processing even when `optimise = false`.
+[params.image.watermark]
+# Whether to add a watermark to images.
+enable = false
+# Watermark image path relative to `assets`, takes precedence over `text`
+# unless the image shortcode passes `watermark="text"`.
+# A transparent PNG is recommended.
+image = ""
+# Text watermark. Used when `image` is empty, or when an image is rendered with
+# `watermark="text"` in the `image` shortcode.
+text = ""
+# Font path relative to `assets`, required for non-ASCII text such as Chinese.
+# The font must be a TTF or OTF file; font family names are not supported.
+font = ""
+# Position: top-left, top, top-right, left, center, right, bottom-left, bottom, bottom-right.
+position = "bottom-right"
+# Horizontal offset from the image edge in pixels.
+offset_x = 16
+# Vertical offset from the image edge in pixels.
+offset_y = 16
+# Text size in pixels. 0 or negative = auto, about 3% of the image width.
+size = 0
+# Text color in 3- or 6-digit hexadecimal notation.
+color = "#ffffff"
+# Opacity of the image watermark, between 0.0 and 1.0.
+opacity = 0.8
+# Width of the image watermark as a fraction of the image width. 0 = original size.
+scale = 0.15
+
+# Code block wrapper configuration.
+# You can override the global config via Markdown attributes.
+# Example: info string `lang {mode="mac", max_shown_lines=5}` on the code fence.
+[params.codeblock]
+# Whether to enable the code block wrapper.
+wrapper = true
+# Code block mode.
+# Available values: ["classic", "mac", "simple"].
+# If you set to custom value, you need to create a custom CSS for data-mode attribute.
+mode = "simple"
+# Additional classes for the code block wrapper.
+# Example: "is-collapsed is-expanded line-nos-hidden line-wrapping"
+wrapper_class = ""
+# The maximum number of lines to show in the code block preview.
+max_shown_lines = 10
+# Whether to show shadow effect for code blocks.
+# Available values: ["always", "hover", "never"]
+shadow = "never"
+# Whether to enable code copy button.
+copyable = true
+# Whether to enable code download button in the code block header.
+# Only available in classic mode.
+downloadable = false
+# Whether to enable code fullscreen button in the code block header.
+# Only available in classic mode.
+fullscreen = false
+# Whether to enable line numbers toggle button in the code block header.
+# Only available in classic mode.
+line_nos_toggler = false
+# Whether to enable toggle line wrapping button in the code block header.
+# Only available in classic mode.
+line_wrap_toggler = false
+# Whether to enable code edit button in the code block header (**experimental**).
+# Only available in classic mode.
+editable = false
+
+# JSON Viewer configuration.
+# See: [json-viewer-element](https://github.com/Lruihao/json-viewer-element)
+[params.json_viewer]
+enable = true
+expand_depth = 1
+copyable = true
+sort = false
+boxed = true
+
+# File tree configuration.
+# See: [File Tree](https://fixit.lruihao.cn/docs/content-management/shortcodes/extended/file-tree/)
+[params.filetree]
+# The expand level of the tree (expand all: -1, collapse all: 0).
+# `level` is a deprecated alias of `expand_level`.
+expand_level = 1
+# The maximum filesystem scan depth for the file-tree shortcode (root = 0).
+max_depth = 10
+# Whether to append a trailing `/` to folder names.
+folder_slash = false
+# List of file or folder names to ignore.
+ignore_list = []
+# List of file or folder names to highlight.
+highlight_list = []
+
+# Mermaid configuration.
+# See: [Mermaid](https://fixit.lruihao.cn/docs/content-management/diagrams-support/mermaid/)
+[params.mermaid]
+# Whether to enable the Mermaid wrapper.
+# When enabled, Mermaid diagrams are wrapped with diagram tabs and actions (pan/zoom, reset view, download as SVG).
+wrapper = true
+# Mermaid ESM module CDN source.
+cdn = "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs"
+# ZenUML ESM module CDN source.
+# You can set it to a CDN source to enable ZenUML support.
+# Example: `https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs`.
+zenuml = ""
+# For values, See: [Available Themes](https://mermaid.js.org/config/theming.html#available-themes).
+themes = [
+  "default",
+  "dark"
+]
+# The security level for Mermaid diagrams.
+# Available values: ["strict", "loose", "antiscript", "sandbox"]
+security_level = "loose"
+# The appearance style for Mermaid diagrams.
+# Available values: ["classic", "handDrawn"]
+look = "handDrawn"
+# Specifies the font to be used in the rendered diagrams.
+font_family = ""
+# Layout loaders from ESM module CDN sources (e.g., ELK layout engine).
+# Example: ["https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk/dist/mermaid-layout-elk.esm.min.mjs"].
+# This will enable additional layout options: ["elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"].
+layout_loaders = []
+# Default layout algorithm for rendering diagrams.
+# Available values: ["dagre", "elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"].
+# Note: ELK layouts require `layout_loaders` to be configured first.
+layout = "dagre"
+
+# Table of the contents configuration.
+[params.toc]
+# Whether to enable the table of the contents.
+enable = true
+# Whether to keep the static table of the contents in front of the post.
+keep_static = false
+# Whether to make the table of the contents in the sidebar automatically collapsed.
+auto = true
+# Position of TOC.
+# Available values: ["start", "end"]
+position = "end"
+# Supersede `markup.tableOfContents` settings.
+ordered = false
+start_level = 2
+end_level = 6
+# Whether to decrease the H1 heading level in content.
+decrease_h1 = false
+
+# {{< version 1.0.0 >}} Post disclaimer/declaration.
+[params.disclaimer]
+# Whether to enable the disclaimer.
+enable = true
+# Disclaimer type.
+# Available values: ["ai", "repost", "original", "custom"]
+type = "ai"
+# Custom disclaimer content in Markdown format (optional, uses I18n default if empty).
+content = ""
+
+# Display a message at the beginning of an article to warn the reader that its content might be expired.
+[params.expiration_reminder]
+enable = false
+# Display the reminder if the last modified time is more than 90 days ago.
+reminder = 90
+# Display warning if the last modified time is more than 180 days ago.
+warning = 180
+# If the article expires, close the comment or not.
+close_comment = false
+
+# Page heading configuration.
+[params.heading]
+# Whether to capitalize automatic text of headings.
+capitalize = false
+
+# Must set `params.toc.ordered` to true.
+[params.heading.number]
+# Whether to enable auto heading numbering.
+enable = false
+# Only enable in main section pages (default is posts).
+only_main_section = true
+
+# Heading number format.
+[params.heading.number.format]
+h1 = "{title}"
+h2 = "{h2} {title}"
+h3 = "{h2}.{h3} {title}"
+h4 = "{h2}.{h3}.{h4} {title}"
+h5 = "{h2}.{h3}.{h4}.{h5} {title}"
+h6 = "{h2}.{h3}.{h4}.{h5}.{h6} {title}"
+
+# {{< version 1.0.0 >}} Table configuration.
+[params.table]
+# Whether to enable auto table numbering.
+number = false
+# Whether to enable table sorting.
+sort = true
+
+# Mathematical formulas configuration.
+# See: [Formula](https://fixit.lruihao.cn/docs/content-management/markdown-syntax/extended/#formula)
+[params.math]
+enable = true
+# Mathematical formulas rendering engines.
+# Available values: ["katex", "mathjax"]
+type = "katex"
+
+# KaTeX server-side rendering.
+# See: [KaTeX](https://katex.org) and [transform.ToMath Options](https://gohugo.io/functions/transform/tomath/#options)
+[params.math.katex]
+# KaTeX extension copy-tex.
+copy_tex = true
+throw_on_error = false
+error_color = "#ff4949"
+
+# Custom macros map.
+# Syntax: `<macro> = <definition>`
+# Example:
+# ```toml
+# [params.math.katex.macros]
+# "\\f" = "#1f(#2)" # usage: $\f{a}{b}$
+# ```
+[params.math.katex.macros]
+
+# MathJax server-side rendering.
+# See: [MathJax](https://www.mathjax.org) and [MathJax Options](https://docs.mathjax.org/en/latest/options/index.html)
+[params.math.mathjax]
+cdn = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+# MathJax packages config
+# Example:
+# ```toml
+# [params.math.mathjax.packages]
+# "[+]" = ["configmacros"]
+# ```
+[params.math.mathjax.packages]
+
+# Custom macros map.
+# Syntax: `<macro> = <definition>`
+# Example:
+# ```toml
+# [params.math.mathjax.macros]
+# bold = ["{\\bf #1}", 1] # usage: $\bold{math}$
+# ```
+[params.math.mathjax.macros]
+
+# MathJax loader configuration.
+# More loader config e.g source, dependencies, provides etc support.
+[params.math.mathjax.loader]
+load = [ "ui/safe" ]
+
+# Example:
+# ```toml
+# [params.math.mathjax.loader.paths]
+# custom = "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/"
+# ```
+[params.math.mathjax.loader.paths]
+
+[params.math.mathjax.options]
+enable_menu = true
+# HTML tags that won't be searched for math.
+skip_html_tags = [
+  "script",
+  "noscript",
+  "style",
+  "textarea",
+  "pre",
+  "code",
+  "math",
+  "select",
+  "option",
+  "mjx-container"
+]
+# Class that marks tags not to search.
+ignore_html_class = "mathjax_ignore"
+
+# HTML tags that can appear within math.
+# Example:
+# ```toml
+# [params.math.mathjax.options.include_html_tags]
+# "#comment" = ""
+# br = "\n"
+# wbr = ""
+# ```
+[params.math.mathjax.options.include_html_tags]
+
+# Mapbox GL JS configuration.
+# See: [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js)
+[params.mapbox]
+# Access token of Mapbox GL JS.
+access_token = ""
+# Style for the light theme.
+light_style = "mapbox://styles/mapbox/light-v11"
+# Style for the dark theme.
+dark_style = "mapbox://styles/mapbox/dark-v11"
+# Whether to add NavigationControl.
+navigation = true
+# Whether to add GeolocateControl.
+geolocate = true
+# Whether to add ScaleControl.
+scale = true
+# Whether to add FullscreenControl.
+fullscreen = true
+
+# PostChat AI configuration.
+# Based on your posts to build a knowledge base, support AI summary, AI search, and AI Chatbot.
+# See: [HongMoAI](https://ai.zhheo.com/docs/).
+# Get PostChat Key from my invitation link, thanks for your support!
+# https://ai.zhheo.com/console/login?InviteID=85041330
+[params.post_chat]
+enable = false
+key = ""
+# How users initiate chats.
+# Available values: ["iframe", "magic"]
+user_mode = "iframe"
+add_button = true
+default_input = false
+left = ""
+bottom = ""
+width = ""
+height = ""
+fill = ""
+background_color = ""
+upload_web = true
+show_invite_link = true
+user_title = ""
+user_desc = ""
+# DOM container to be blacked out, e.g. [".aplayer"]
+black_dom = []
+# only for iframe mode.
+# Example: "375px"
+frame_width = ""
+# Example: "600px"
+frame_height = ""
+# Only for magic mode.
+user_icon = ""
+default_chat_questions = []
+default_search_questions = []
+hot_words = true
+
+# Summary AI configuration.
+# See: [PostSummary](https://ai.zhheo.com/docs/summary.html)
+[params.post_summary]
+enable = true
+# If you set `params.post_chat.key`, you don't need to set `params.post_summary.key`.
+key = ""
+title = ""
+# Available values: ["", "simple", "yanzhi", "menghuan"]
+theme = ""
+post_url = ""
+blacklist = ""
+word_limit = 1000
+typing_animate = true
+beginning_text = ""
+loading_text = true
+
+# Podcast AI configuration.
+# See: [Podcast](https://ai.zhheo.com/docs/podcast.html)
+[params.podcast]
+enable = true
+
+# Related content configuration.
+# See: [Related Content](https://gohugo.io/content-management/related/)
+[params.related]
+enable = true
+count = 5
+# Position of related content.
+# Available values: ["aside", "footer"]
+position = [
+  "footer"
+]
+
+# Donate (Sponsor) settings.
+[params.reward]
+enable = false
+animation = false
+# Position relative to post footer.
+# Available values: ["before", "after"]
+position = "after"
+# Comment text shown near the reward trigger (HTML format is supported).
+comment = "Buy me a coffee"
+# Display mode of QR code images.
+# Available values: ["static", "fixed"]
+mode = "static"
+
+# Ways to donate (sponsor).
+# Example:
+# ```toml
+# [params.reward.ways]
+# wechatpay = "/images/wechatpay.png"
+# alipay = "/images/alipay.png"
+# paypal = "/images/paypal.png"
+# bitcoin = "/images/bitcoin.png"
+# ```
+[params.reward.ways]
+
+# Post footer link configuration.
+[params.post_link]
+# Whether to show link to Raw Markdown content.
+markdown = true
+# Whether to show link to view source code (requires git_info.repo).
+source = false
+# Whether to show link to edit the post (requires git_info.repo).
+edit = false
+# Whether to show link to report issue (requires git_info.repo).
+report = true
+# Open in editor protocol (e.g. "vscode", "trae" etc.), empty to disable.
+editor = ""
+
+# Social share links in post page.
+[params.share]
+enable = false
+Twitter = false
+Facebook = false
+Linkedin = false
+Whatsapp = false
+Pinterest = false
+Tumblr = false
+HackerNews = false
+Reddit = false
+VK = false
+Buffer = false
+Xing = false
+Line = false
+Instapaper = false
+Pocket = false
+Flipboard = false
+Weibo = true
+Myspace = false
+Blogger = false
+Baidu = false
+Odnoklassniki = false
+Evernote = false
+Skype = false
+Trello = false
+Mix = false
+
+# Comment configuration.
+[params.comment]
+enable = true
+
+# Artalk comment configuration.
+# See: [Artalk](https://artalk.js.org/)
+[params.comment.artalk]
+enable = false
+server = "https://yourdomain"
+site = "默认站点"
+# Prefer remote (backend) configuration over local.
+# If true, remote config takes priority; if false (default), local config overrides remote.
+prefer_remote_conf = false
+placeholder = ""
+no_comment = ""
+send_btn = ""
+editor_travel = true
+flat_mode = "auto"
+# Enable lightgallery support.
+lightgallery = false
+locale = ""
+emoticons = ""
+nest_max = 2
+# Available values: ["DATE_ASC", "DATE_DESC", "VOTE_UP_DESC"]
+nest_sort = "DATE_ASC"
+vote = true
+vote_down = false
+ua_badge = true
+list_sort = true
+list_unread_highlight = false
+img_upload = true
+# Available values: [false, "native", "data-src"]
+img_lazy_load = false
+preview = true
+version_check = true
+# Request timeout in milliseconds.
+req_timeout = 15000
+# Page view increment on comment list load.
+pv_add = true
+
+# Pagination configuration.
+[params.comment.artalk.pagination]
+page_size = 20
+read_more = true
+auto_load = true
+
+# Height limit configuration.
+[params.comment.artalk.height_limit]
+content = 300
+children = 400
+scrollable = false
+
+# Disqus comment configuration.
+# See: [Disqus](https://disqus.com)
+[params.comment.disqus]
+enable = false
+# Disqus shortname to use Disqus in posts.
+shortname = ""
+
+# Gitalk comment configuration.
+# See: [Gitalk](https://github.com/gitalk/gitalk)
+[params.comment.gitalk]
+enable = false
+owner = ""
+repo = ""
+client_id = ""
+client_secret = ""
+
+# Valine comment configuration.
+# See: [Valine](https://github.com/xCss/Valine)
+[params.comment.valine]
+enable = false
+app_id = ""
+app_key = ""
+placeholder = ""
+avatar = "mp"
+meta = [
+  'nick',
+  'mail',
+  'link'
+]
+required_fields = []
+page_size = 10
+lang = ""
+visitor = true
+record_ip = true
+highlight = true
+enable_qq = false
+server_urls = ""
+# Emoji data file name, default is "google.yml".
+# Available values: ["apple.yml", "google.yml", "facebook.yml", "twitter.yml"].
+# Located in "themes/FixIt/assets/lib/valine/emoji/" directory.
+# You can store your own data files in the same path under your project:
+# "assets/lib/valine/emoji/".
+emoji = ""
+comment_count = true
+
+# Waline comment configuration.
+# See: [Waline](https://waline.js.org)
+[params.comment.waline]
+enable = false
+server_url = ""
+pageview = false
+emoji = [ "//unpkg.com/@waline/emojis@1.1.0/weibo" ]
+meta = [
+  "nick",
+  "mail",
+  "link"
+]
+required_meta = []
+login = "enable"
+word_limit = 0
+page_size = 10
+image_uploader = false
+highlighter = false
+comment = false
+tex_renderer = false
+search = false
+recaptcha_v3_key = ""
+turnstile_key = ""
+reaction = false
+
+# Facebook comment configuration.
+# See: [Facebook Comments](https://developers.facebook.com/docs/plugins/comments)
+[params.comment.facebook]
+enable = false
+width = "100%"
+num_posts = 10
+app_id = ""
+language_code = ""
+
+# Telegram comments configuration.
+# See: [Telegram Comments](https://comments.app)
+[params.comment.telegram]
+enable = false
+site_id = ""
+limit = 5
+height = ""
+color = ""
+colorful = true
+dislikes = false
+outlined = false
+
+# Commento comment configuration (https://commento.io)
+[params.comment.commento]
+enable = false
+
+# Utterances comment configuration.
+# See: [Utterances](https://utteranc.es)
+[params.comment.utterances]
+enable = false
+# owner/repo.
+repo = ""
+issue_term = "pathname"
+label = ""
+light_theme = "github-light"
+dark_theme = "github-dark"
+
+# Twikoo comment configuration.
+# See: [Twikoo](https://twikoo.js.org/)
+[params.comment.twikoo]
+enable = false
+env_id = ""
+region = ""
+path = ""
+visitor = true
+comment_count = true
+lang = ""
+# Enable lightgallery support.
+lightgallery = false
+# Enable KaTeX support.
+katex = false
+
+# Giscus comments configuration.
+[params.comment.giscus]
+enable = true
+repo = "shimoxi123/blog"
+repo_id = "R_kgDOPgqJrQ"
+category = "Announcements"
+category_id = "DIC_kwDOPgqJrc4C2-9O"
+mapping = "pathname"
+# Or set it to your self-hosted domain.
+origin = "https://giscus.app"
+strict = "1"
+term = ""
+reactions_enabled = "1"
+emit_metadata = "0"
+# Available values: ["top", "bottom"]
+input_position = "top"
+lang = "zh-CN"
+light_theme = "light"
+dark_theme = "dark"
+lazy_load = true
+
+# robots.txt configuration (requires enableRobotsTXT = true).
+# Custom rules appended to robots.txt (optional).
+#
+# ```toml
+# [[params.robots.rules]]
+# user_agent = "SomeBot"
+# disallow = "/"
+# [[params.robots.rules]]
+# user_agent = "GoodBot"
+# allow = "/"
+# ```
+[params.robots]
+# Allow AI crawlers (unblock GPTBot/ClaudeBot etc.) + Content-Signal comment + AI hidden hint.
+allow_crawlers = false
+
+# Third-party library configuration for some custom CSS and JS files.
+# Files can be loaded from local assets (relative to /assets/) or remote CDN URLs.
+# The key is a unique identifier, the value is the file path or URL.
+[params.library]
+
+# Load some CSS from local assets.
+# Example: `someCSS = "css/some.css"`.
+# Load some CSS from remote CDN.
+# Example: `someCSS = "https://cdn.example.com/some.css"`
+[params.library.css]
+
+# Load some JS from local assets.
+# Example: `someJS = "js/some.js"`.
+# Load some JS from remote CDN.
+# Example: `someJS = "https://cdn.example.com/some.js"`
+[params.library.js]
+# +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+# Public Git repository information only then enableGitInfo is true.
 [params.git_info]
-# e.g. "https://github.com/hugo-fixit/docs"
+# Example: `"https://github.com/hugo-fixit/docs"`
 repo = "https://github.com/shimoxi123/blog"
 branch = "main"
 # the content directory path relative to the root of the repository
@@ -662,29 +1443,52 @@ ignore_location = true
 use_extended_search = false
 ignore_field_norm = false
 
-# FixIt 0.3.16 | NEW Custom Search Engine (CSE)
+# Pagefind search configuration.
+# See: [Pagefind](http://pagefind.app/)
+[params.search.pagefind]
+# Pagefind bundle and index directory.
+bundle_path = "pagefind/"
+# Debounce timeout in milliseconds, set to 0 to disable debounce.
+debounce_timeout_ms = 300
+# Whether to respect FixIt built-in search visibility rules.
+use_built_in_filters = true
+# Optional sort field.
+# Available values: ["date", "title"]
+sort_by = ""
+# Sort order for sort_by.
+# Available values: ["asc", "desc"]
+sort_order = "desc"
+
+# Custom Search Engine (CSE).
 [params.cse]
-# Search Engine: ["google", "bing"]
-engine = ""
-# Search results page URL (layout: search)
+# Search engine.
+# Available values: ["google", "bing"]
+engine = "google"
+# Search results page URL (layout: search).
 results_page = "/search/"
 
-# Google: https://programmablesearchengine.google.com/
-# Google Custom Search Engine Context
+# Google Custom Search Engine Context.
+# See: [Google CSE](https://programmablesearchengine.google.com/)
 [params.cse.google]
 cx = ""
 
-# Bing (Unsupported): https://www.customsearch.ai/
+# Bing Custom Search Engine Context (unverified).
+# See: [Bing CSE](https://www.customsearch.ai/)
 [params.cse.bing]
+cx = ""
 
-# Header config
+# Header configuration.
 [params.header]
-# FixIt 0.2.13 | CHANGED desktop header mode ["sticky", "normal", "auto"]
+# Desktop header mode.
+# Available values: ["sticky", "normal", "auto"]
 desktop_mode = "sticky"
-# FixIt 0.2.13 | CHANGED mobile header mode ["sticky", "normal", "auto"]
+# Mobile header mode.
+# Available values: ["sticky", "normal", "auto"]
 mobile_mode = "auto"
+# Whether to enable header blur effect.
+blur = false
 
-# Header title config
+# Header title configuration.
 [params.header.title]
 # URL of the LOGO
 logo = "https://img.san3.cn/logo.webp"
@@ -697,35 +1501,36 @@ post = ""
 # whether to use typeit animation for title name
 typeit = false
 
-# FixIt 0.2.12 | NEW Header subtitle config
+# Header subtitle configuration.
 [params.header.subtitle]
-# subtitle name
+# Subtitle name.
 name = ""
-# whether to use typeit animation for subtitle name
+# Whether to use typeit animation for subtitle name.
 typeit = false
 
-# FixIt 0.2.18 | NEW Breadcrumb config
+# Breadcrumb configuration.
 [params.breadcrumb]
 enable = true
 sticky = false
 show_home = false
-# FixIt 0.3.13 | NEW
 separator = "/"
 capitalize = true
 
-# FixIt 0.3.10 | NEW Post navigation config
+# Post navigation configuration.
 [params.navigation]
-# whether to show the post navigation in section pages scope
-in_section = false
-# whether to reverse the next/previous post navigation order
+# Whether to reverse the next/previous post navigation order.
 reverse = false
 
-# Footer config
+# Footer configuration.
 [params.footer]
 enable = true
-# whether to show copyright info
+# Whether to show the site brand (logo/avatar and title).
+brand = false
+# Whether to show social links in the footer.
+social = false
+# Whether to show copyright info.
 copyright = true
-# whether to show the author
+# Whether to show the author.
 author = true
 # Site creation year
 since = "2025"
@@ -801,13 +1606,36 @@ list = true
 days = 30
 max_count = 10
 
-# FixIt 0.2.17 | NEW TagCloud config for tags page
-[params.tag_cloud]
+# Contribution heatmap configuration for the home page and author archive pages.
+[params.contribution]
+# Whether to show the contribution heatmap.
 enable = true
-min = 14 # Minimum font size in px
-max = 32 # Maximum font size in px
-peak_count = 10 # Maximum count of posts per tag
-orderby = "name" # Order of tags, optional values: ["name", "count"]
+# First day of the week.
+# Available values: ["monday", "sunday"]
+first_day_of_week = "sunday"
+# Whether to show contribution statistics (longest/current streak).
+stats = true
+# Metric used to calculate contribution intensity.
+# Available values: ["count", "words", "score"]
+# - count: number of posts per day, using fixed thresholds 1 / 2 / 3-4 / 5+.
+# - words: total words per day, bucketed by the p50/p75/p90 of days with posts.
+# - score: posts + words / 1500, bucketed by the p50/p75/p90 of days with posts.
+metric = "count"
+# Maximum number of years to display, newest first. 0 means all years with posts.
+max_years = 0
+
+# TagCloud configuration for tags page.
+[params.tag_cloud]
+enable = false
+# Minimum font size in px.
+min = 14
+# Maximum font size in px.
+max = 32
+# Maximum count of posts per tag.
+peak_count = 10
+# Order of tags.
+# Available values: ["name", "count"]
+orderby = "name"
 
 # Home page config
 [params.home]
@@ -833,18 +1661,38 @@ typeit = true
 social = true
 # disclaimer (HTML format is supported)
 disclaimer = ""
+# Whether to show the contribution heatmap inside the home profile.
+contribution = true
+# Whether the home profile fills the first screen height.
+fullscreen = true
 
 # Home page posts
 [params.home.posts]
 enable = true
 # special amount of posts in each home posts page
-paginate = 6
+paginate = 20
 # whether to show featured image preview in home page post list
 image_preview = true
+# Number of columns for the home post list.
+# Available values: [1, 2]
+# 2 enables the horizontal two-column card layout on extra-large screens (>= 1440px).
+columns = 2
 
-# FixIt 0.2.16 | CHANGED Social config about the author
+# Social configuration about the author.
+# Custom social links like the following.
+#
+# ```toml
+# [params.social.twitter]
+# id = "lruihao"
+# weight = 3
+# prefix = "https://x.com/"
+# title = "X"
+#
+# [params.social.twitter.icon]
+# class = "fa-brands fa-x-twitter"
+# ```
 [params.social]
-GitHub = ""
+GitHub = "https://github.com/shimoxi123"
 Linkedin = ""
 Twitter = ""
 Instagram = ""
@@ -912,7 +1760,7 @@ Ko-Fi = ""
 BuyMeaCoffee = ""
 Linktree = ""
 QQ = ""
-QQGroup = "" # https://qun.qq.com/join.html
+QQGroup = ""
 Diaspora = ""
 CSDN = ""
 Discord = ""
@@ -931,91 +1779,57 @@ TikTok = ""
 Credly = ""
 Bluesky = ""
 Phone = ""
-Email = ""
+Email = "boke@shimoxi.dpdns.org"
 RSS = true
 
-# custom social links like the following
-# [params.social.twitter]
-# id = "lruihao"
-# weight = 3
-# prefix = "https://twitter.com/"
-# Title = "Twitter"
-
-# [params.social.twitter.icon]
-# class = "fa-brands fa-x-twitter"
-
-# TypeIt config
+# TypeIt configuration.
 [params.typeit]
-# typing speed between each step (measured in milliseconds)
+# Typing speed between each step (measured in milliseconds).
 speed = 100
-# blinking speed of the cursor (measured in milliseconds)
+# Blinking speed of the cursor (measured in milliseconds).
 cursor_speed = 1000
 # character used for the cursor (HTML format is supported)
 cursor_char = "|"
-# cursor duration after typing finishing (measured in milliseconds, "-1" means unlimited)
+# Cursor duration after typing finishing (measured in milliseconds, "-1" means unlimited).
 duration = -1
-# FixIt 0.2.18 | NEW whether your strings will continuously loop after completing
+# Whether your strings will continuously loop after completing.
 loop = false
 
-# FixIt 0.2.15 | NEW Mermaid config
-# See http://fixit.lruihao.cn/docs/content-management/diagrams-support/mermaid/
-[params.mermaid]
-# FixIt 0.4.0 | NEW Mermaid ESM module CDN source
-# default is https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs
-cdn = ""
-# FixIt 0.4.0 | NEW ZenUML ESM module CDN source
-# default is empty, you can set it to a CDN source to enable ZenUML support
-# e.g. https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs
-zenuml = ""
-# For values, see https://mermaid.js.org/config/theming.html#available-themes
-themes = [
-  "default",
-  "dark"
-]
-# FixIt 0.4.0 | NEW The security level for Mermaid diagrams
-# optional values: ["strict", "loose", "antiscript", "sandbox"]
-security_level = "loose"
-# FixIt 0.4.0 | NEW The appearance style for Mermaid diagrams
-# optional values: ["classic", "handDrawn"]
-look = "handDrawn"
-# FixIt 0.4.0 | NEW Specifies the font to be used in the rendered diagrams
-font_family = ""
-# FixIt 0.4.0 | NEW Layout loaders from ESM module CDN sources (e.g., ELK layout engine)
-# Example: ["https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk/dist/mermaid-layout-elk.esm.min.mjs"]
-# This will enable additional layout options: ["elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"]
-layout_loaders = []
-# Default layout algorithm for rendering diagrams
-# Available options: "dagre" (default), "elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"
-# Note: ELK layouts require layout_loaders to be configured first
-layout = "dagre"
-
-# FixIt 0.3.13 | NEW Admonitions custom config
-# See https://fixit.lruihao.cn/docs/advanced/#custom-admonitions
-# syntax: <type> = <icon>
-[params.admonition]
+# Admonitions custom configuration.
+# See: [Custom Admonitions](https://fixit.lruihao.cn/docs/advanced/#custom-admonitions).
+# Syntax: `<type> = <icon>`
+# Example:
+# ```toml
+# [params.admonition]
 # ban = "fa-solid fa-ban"
+# ```
+[params.admonition]
 
-# FixIt 0.3.14 | NEW Task lists custom config
-# See https://fixit.lruihao.cn/docs/advanced/#custom-task-lists
-# syntax: <sign> = <icon>
-[params.task_list]
+# Task lists custom configuration.
+# See: [Custom Task Lists](https://fixit.lruihao.cn/docs/advanced/#custom-task-lists).
+# Syntax: `<sign> = <icon>`
+# Example:
+# ```toml
+# [params.task_list]
 # tip = "fa-regular fa-lightbulb"
+# ```
+[params.task_list]
 
-# FixIt 0.3.15 | NEW version shortcode config
+# Version shortcode configuration.
 [params.repo_version]
-# url prefix for the release tag
-url = "https://github.com/hugo-fixit/FixIt/releases/tag/v"
-# project name
+# Project name.
 name = "FixIt"
+# URL prefix for the release tag.
+url = "https://github.com/hugo-fixit/FixIt/releases/tag/v"
 
-# FixIt 0.2.12 | NEW PanguJS config
+# PanguJS configuration.
 [params.pangu]
-# For Chinese writing
+# For Chinese writing.
 enable = false
-selector = "article" # FixIt 0.2.17 | NEW
+selector = "article"
 
-# FixIt 0.2.12 | NEW Watermark config
-# Detail config see https://github.com/Lruihao/watermark#readme
+# Watermark configuration.
+# Detail config See: https://github.com/Lruihao/watermark#readme.
 [params.watermark]
 enable = false
 # watermark's text (HTML format is supported)
@@ -1037,7 +1851,7 @@ font_size = 0.85
 # FixIt 0.2.13 | NEW watermark's fontFamily
 font_family = "inherit"
 
-# FixIt 0.3.10 | NEW Busuanzi count
+# Busuanzi count.
 [params.busuanzi]
 # whether to enable busuanzi count
 enable = true
@@ -1154,11 +1968,13 @@ position = "end" # ["left", "start", "right", "end"]
 [params.gravatar]
 # FixIt 0.2.18 | NEW Depends on the author's email, if the author's email is not set, the local avatar will be used
 enable = false
-# Gravatar host, default: "www.gravatar.com"
-host = "www.gravatar.com" # ["cravatar.cn", "gravatar.loli.net", ...]
-style = "" # ["", "mp", "identicon", "monsterid", "wavatar", "retro", "blank", "robohash"]
+# Gravatar host, default: "www.gravatar.com".
+# Available values: ["cravatar.cn", "gravatar.loli.net", ...]
+host = "www.gravatar.com"
+# Available values: ["", "mp", "identicon", "monsterid", "wavatar", "retro", "blank", "robohash"]
+style = ""
 
-# FixIt 0.2.16 | NEW Back to top
+# Back to top.
 [params.back_to_top]
 enable = true
 # FixIt 0.4.0 | CHANGED whether to show the scroll percent indicator around the back to top button
@@ -1188,60 +2004,6 @@ color = "blue"
 # "corner-indicator", "fill-left", "flash", "flat-top", "loading-bar", "mac-osx", "material", "minimal"]
 theme = "minimal"
 
-# FixIt 0.3.17 | NEW PostChat AI config
-# Based on your posts to build a knowledge base, support AI summary, AI search, and AI Chatbot.
-# Get PostChat Key from my invitation link, thanks for your support!
-# https://ai.zhheo.com/console/login?InviteID=85041330
-[params.post_chat]
-enable = false
-key = ""
-# How users initiate chats: ["iframe", "magic"]
-user_mode = "iframe"
-add_button = true
-default_input = false
-left = ""
-bottom = ""
-width = ""
-height = ""
-fill = ""
-background_color = ""
-upload_web = true
-show_invite_link = true
-user_title = ""
-user_desc = ""
-# dom container to be blacked out, e.g. [".aplayer"]
-black_dom = []
-# Only for iframe mode
-frame_width = "" # e.g. "375px"
-frame_height = "" # e.g. "600px"
-# only for magic mode
-user_icon = ""
-default_chat_questions = []
-default_search_questions = []
-# FixIt 0.4.0 | NEW
-hot_words = true
-
-# FixIt 0.3.17 | NEW Summary AI config
-# See https://ai.zhheo.com/docs/summary.html
-[params.post_summary]
-enable = true
-# If you set `params.post_chat.key`, you don't need to set `params.post_summary.key`
-key = ""
-title = ""
-# themes options: ["", "simple", "yanzhi", "menghuan"]
-theme = ""
-post_url = ""
-blacklist = ""
-word_limit = 1000
-typing_animate = true
-beginning_text = ""
-loading_text = true
-
-# FixIt 0.4.0 | NEW Podcast AI config
-# See https://ai.zhheo.com/docs/podcast.html
-[params.podcast]
-enable = true
-
 # FixIt 0.3.10 | NEW Global Feed config for RSS, Atom and JSON feed.
 [params.feed]
 # The number of posts to include in the feed. If set to -1, all posts.
@@ -1253,67 +2015,6 @@ full_text = true
 [params.feed.follow]
 feed_id = ""
 user_id = ""
-
-# FixIt 0.3.17 | NEW Image config
-# Combined with Hugo's image processing option `imaging` for image optimisation
-[params.image]
-# cache remote images for better optimisations
-cache_remote = true
-# Image resizing and optimisation (may slow builds)
-optimise = true
-# FixIt 0.4.0 | NEW A list of image file names or patterns to exclude from optimisation
-# e.g. ["no-optimize.jpg", "*.tiff", "images/exclude-*.webp"]
-black_list = ["*yt-blog.top*"]
-
-# FixIt 0.4.0 | NEW Code block wrapper config
-# you can override the global config via Markdown attributes, for example:
-# ```lang {mode="mac", max_shown_lines=5}
-# code here
-# ```
-[params.codeblock]
-# whether to enable the code block wrapper
-wrapper = true
-# code block mode
-# available modes: ["classic", "mac", "simple", ...]
-# if you set to custom value, you need to create a custom CSS for data-mode attribute
-mode = "classic"
-downloadable = true
-# [classic] whether to enable code fullscreen button in the code block header
-fullscreen = false
-# additional classes for the code block wrapper
-# e.g. "is-collapsed is-expanded line-nos-hidden line-wrapping"
-wrapper_class = ""
-# the maximum number of lines to show in the code block preview
-max_shown_lines = 10
-# whether to enable code copy button
-copyable = true
-# [classic] whether to enable line numbers toggle button in the code block header
-# 行号切换按钮（关闭后行号仍由 markup.highlight.lineNos 控制）
-line_nos_toggler = false
-# [classic] whether to enable toggle line wrapping button in the code block header
-# 自动换行切换按钮
-line_wrap_toggler = false
-# [classic][Experimental] whether to enable code edit button in the code block header
-editable = false
-
-# FixIt 0.4.0 | NEW JSON viewer config
-# See https://github.com/Lruihao/json-viewer-element
-[params.json_viewer]
-enable = true
-expand_depth = 1
-copyable = true
-sort = false
-boxed = true
-
-# FixIt 0.4.2 | NEW File tree config
-# See https://fixit.lruihao.cn/docs/content-management/shortcodes/extended/file-tree/
-[params.filetree]
-# the expand level of the tree (expand all: -1, collapse all: 0)
-level = 1
-# whether to append a trailing "/" to folder names
-folder_slash = false
-# list of file or folder names to ignore
-ignore_list = []
 
 # FixIt 0.3.12 | NEW Custom partials config
 # Custom partials must be stored in the /layouts/_partials/ directory.
@@ -1335,7 +2036,108 @@ post_content_after = []
 post_footer_before = []
 post_footer_after = []
 
-# FixIt 0.2.15 | NEW Developer options
+# SCSS variables customization via config.
+# Leave empty to use the theme default value (defined in scss-vars.html).
+# Note: Color values must use hex format (e.g. "#ff0000"), CSS named colors (e.g. "red") are not supported.
+[params.appearance]
+# Global Typography #
+global_font_family = ""
+global_font_size = ""
+global_font_weight = ""
+global_line_height = ""
+# 与 assets/scss/custom.scss 中卡片/图片的 0.5rem 圆角保持一致
+global_border_radius = "8px"
+# Global Colors #
+global_background_color = ""
+global_background_color_dark = ""
+global_font_color = ""
+global_font_color_dark = ""
+global_font_secondary_color = ""
+global_font_secondary_color_dark = ""
+global_link_color = ""
+global_link_color_dark = ""
+global_link_hover_color = ""
+global_link_hover_color_dark = ""
+global_border_color = ""
+global_border_color_dark = ""
+# Scrollbar #
+scrollbar_color = ""
+scrollbar_hover_color = ""
+# Selection #
+selection_color = ""
+selection_color_dark = ""
+# Header #
+header_background_color = ""
+header_background_color_dark = ""
+header_title_font_size = ""
+header_title_font_family = ""
+menu_font_size = ""
+menu_active_color = ""
+menu_active_color_dark = ""
+menu_border_color = ""
+menu_border_color_dark = ""
+search_background_color = ""
+search_background_color_dark = ""
+# Tag Cloud #
+tag_cloud_start = ""
+tag_cloud_start_dark = ""
+tag_cloud_end = ""
+tag_cloud_end_dark = ""
+# Single Content #
+toc_title_font_size = ""
+toc_content_font_size = ""
+collection_title_font_size = ""
+collection_list_font_size = ""
+related_title_font_size = ""
+related_list_font_size = ""
+single_link_color = ""
+single_link_color_dark = ""
+single_link_hover_color = ""
+single_link_hover_color_dark = ""
+# Contribution Heatmap #
+contribution_color = ""
+contribution_color_dark = ""
+# Table #
+table_background_color = ""
+table_background_color_dark = ""
+table_thead_color = ""
+table_thead_color_dark = ""
+table_border_color = ""
+table_border_color_dark = ""
+# Blockquote #
+blockquote_color = ""
+blockquote_color_dark = ""
+# Reward #
+reward_color = ""
+reward_color_dark = ""
+reward_img_width = ""
+# Pagination #
+pagination_link_color = ""
+pagination_link_color_dark = ""
+pagination_link_hover_color = ""
+pagination_link_hover_color_dark = ""
+# Code #
+code_color = ""
+code_color_dark = ""
+code_font_family = ""
+code_header_color = ""
+code_header_color_dark = ""
+code_header_background_color = ""
+code_header_background_color_dark = ""
+code_background_color = ""
+code_background_color_dark = ""
+code_error_color = ""
+code_highlight_color = ""
+code_highlight_color_dark = ""
+code_font_size = ""
+code_block_font_size = ""
+# GitHub Corners #
+github_corner_color = ""
+github_corner_color_dark = ""
+github_corner_fill = ""
+github_corner_fill_dark = ""
+
+# Developer options.
 # Select the scope named `public_repo` to generate personal access token,
 # Configure with environment variable `HUGO_PARAMS_GHTOKEN=xxx`, see https://gohugo.io/functions/os/getenv/#examples
 [params.dev]
@@ -1347,392 +2149,3 @@ c4u = false
 [params.repost]
 enable = false
 url = ""
-
-# Table of the contents config
-[params.toc]
-# whether to enable the table of the contents
-enable = true
-# whether to keep the static table of the contents in front of the post
-keep_static = false
-# whether to make the table of the contents in the sidebar automatically collapsed
-auto = true
-# FixIt 0.2.13 | NEW position of TOC ["left", "start", "right", "end"]
-position = "end"
-# FixIt 0.3.12 | NEW supersede `markup.tableOfContents` settings
-ordered = false
-start_level = 2
-end_level = 6
-# FixIt 0.4.0 | NEW whether to decrease the H1 heading level in content
-decrease_h1 = true
-
-# FixIt 0.2.13 | NEW Display a message at the beginning of an article to warn the reader that its content might be expired
-[params.expiration_reminder]
-enable = false
-# Display the reminder if the last modified time is more than 90 days ago
-reminder = 90
-# Display warning if the last modified time is more than 180 days ago
-warning = 180
-# If the article expires, close the comment or not
-close_comment = false
-
-# FixIt 0.3.0 | NEW page heading config
-[params.heading]
-# FixIt 0.3.3 | NEW whether to capitalize automatic text of headings
-capitalize = false
-
-# FixIt 0.3.12 | CHANGED must set `params.toc.ordered` to true
-[params.heading.number]
-# whether to enable auto heading numbering
-enable = false
-# FixIt 0.3.3 | NEW only enable in main section pages (default is posts)
-only_main_section = true
-
-[params.heading.number.format]
-h1 = "{title}"
-h2 = "{h2} {title}"
-h3 = "{h2}.{h3} {title}"
-h4 = "{h2}.{h3}.{h4} {title}"
-h5 = "{h2}.{h3}.{h4}.{h5} {title}"
-h6 = "{h2}.{h3}.{h4}.{h5}.{h6} {title}"
-
-# FixIt 0.4.0 | CHANGED mathematical formulas configuration
-# See http://fixit.lruihao.cn/docs/content-management/markdown-syntax/extended/#formula
-[params.math]
-enable = false
-# mathematical formulas rendering engines, optional values: ["katex", "mathjax"]
-type = "katex"
-
-# KaTeX server-side rendering (https://katex.org)
-# KaTeX partial config: https://gohugo.io/functions/transform/tomath/#options
-[params.math.katex]
-# KaTeX extension copy-tex
-copy_tex = true
-throw_on_error = false
-error_color = "#ff4949"
-
-# custom macros map
-# syntax: <macro> = <definition>
-[params.math.katex.macros]
-# "\\f" = "#1f(#2)" # usage: $\f{a}{b}$
-
-# MathJax server-side rendering (https://www.mathjax.org)
-# MathJax config: https://docs.mathjax.org/en/latest/options/index.html
-[params.math.mathjax]
-cdn = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
-
-[params.math.mathjax.packages]
-# "[+]" = ["configmacros"]
-
-# custom macros map
-# syntax: <macro> = <definition>
-[params.math.mathjax.macros]
-# bold = ["{\\bf #1}", 1] # usage: $\bold{math}$
-
-[params.math.mathjax.loader]
-load = [ "ui/safe" ]
-
-[params.math.mathjax.loader.paths]
-# custom = "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/"
-
-# more loader config e.g source, dependencies, provides etc.
-
-[params.math.mathjax.options]
-enable_menu = true
-# HTML tags that won't be searched for math
-skip_html_tags = [
-  "script",
-  "noscript",
-  "style",
-  "textarea",
-  "pre",
-  "code",
-  "math",
-  "select",
-  "option",
-  "mjx-container"
-]
-# class that marks tags not to search
-ignore_html_class = "mathjax_ignore"
-
-# HTML tags that can appear within math
-[params.math.mathjax.options.include_html_tags]
-# "#comment" = ""
-# br = "\n"
-# wbr = ""
-
-# Mapbox GL JS config (https://docs.mapbox.com/mapbox-gl-js)
-[params.mapbox]
-# access token of Mapbox GL JS
-access_token = ""
-# style for the light theme
-light_style = "mapbox://styles/mapbox/light-v11"
-# style for the dark theme
-dark_style = "mapbox://styles/mapbox/dark-v11"
-# whether to add NavigationControl
-navigation = true
-# whether to add GeolocateControl
-geolocate = true
-# whether to add ScaleControl
-scale = true
-# whether to add FullscreenControl
-fullscreen = true
-
-# FixIt 0.3.0 | NEW Related content config (https://gohugo.io/content-management/related/)
-[params.related]
-enable = true
-count = 5
-# FixIt 0.3.20 | NEW position of related content, optional values: ["aside", "footer"]
-position = [
-  "aside",
-  "footer"
-]
-
-# FixIt 0.2.17 | NEW Donate (Sponsor) settings
-[params.reward]
-enable = false
-animation = false
-# position relative to post footer, optional values: ["before", "after"]
-position = "after"
-# comment = "Buy me a coffee"
-# FixIt 0.2.18 | NEW display mode of QR code images, optional values: ["static", "fixed"], default: `static`
-mode = "static"
-
-[params.reward.ways]
-# wechatpay = "/images/wechatpay.png"
-# alipay = "/images/alipay.png"
-# paypal = "/images/paypal.png"
-# bitcoin = "/images/bitcoin.png"
-
-# Post footer link configuration
-[params.post_link]
-# whether to show link to Raw Markdown content of the post
-markdown = true
-# FixIt 0.3.0 | NEW whether to show link to view source code of the post
-source = true
-# FixIt 0.3.0 | NEW whether to show link to edit the post
-edit = true
-# FixIt 0.3.0 | NEW whether to show link to report issue for the post
-report = true
-# FixIt 0.3.20 | NEW whether to show link to view the post in VSCode
-editor = "vscode"
-
-# Social share links in post page
-[params.share]
-enable = true
-Twitter = false
-Facebook = false
-Linkedin = false
-Whatsapp = false
-Pinterest = false
-Tumblr = false
-HackerNews = false
-Reddit = false
-VK = false
-Buffer = false
-Xing = false
-Line = false
-Instapaper = false
-Pocket = false
-Flipboard = false
-Weibo = true
-Myspace = false
-Blogger = false
-Baidu = false
-Odnoklassniki = false
-Evernote = false
-Skype = false
-Trello = false
-Mix = false
-
-# FixIt 0.2.15 | CHANGED Comment config
-[params.comment]
-enable = true
-
-# FixIt 0.2.13 | NEW Artalk comment config (https://artalk.js.org/)
-[params.comment.artalk]
-enable = false
-server = "https://yourdomain"
-site = "默认站点"
-# FixIt 0.3.3 | NEW whether use backend configuration
-prefer_remote_conf = false
-placeholder = ""
-no_comment = ""
-send_btn = ""
-editor_travel = true
-flat_mode = "auto"
-# FixIt 0.2.17 | CHANGED enable lightgallery support
-lightgallery = false
-locale = "" # FixIt 0.2.15 | NEW
-# FixIt 0.2.18 | NEW
-emoticons = ""
-nest_max = 2
-nest_sort = "DATE_ASC" # ["DATE_ASC", "DATE_DESC", "VOTE_UP_DESC"]
-vote = true
-vote_down = false
-ua_badge = true
-list_sort = true
-img_upload = true
-preview = true
-version_check = true
-
-# Disqus comment config (https://disqus.com)
-[params.comment.disqus]
-enable = false
-# Disqus shortname to use Disqus in posts
-shortname = ""
-
-# Gitalk comment config (https://github.com/gitalk/gitalk)
-[params.comment.gitalk]
-enable = false
-owner = ""
-repo = ""
-client_id = ""
-client_secret = ""
-
-# Valine comment config (https://github.com/xCss/Valine)
-[params.comment.valine]
-enable = false
-app_id = ""
-app_key = ""
-placeholder = ""
-avatar = "mp"
-meta = [
-  'nick',
-  'mail',
-  'link'
-]
-required_fields = []
-page_size = 10
-lang = ""
-visitor = true
-record_ip = true
-highlight = true
-enable_qq = false
-server_urls = ""
-# emoji data file name, default is "google.yml"
-# ["apple.yml", "google.yml", "facebook.yml", "twitter.yml"]
-# located in "themes/FixIt/assets/lib/valine/emoji/" directory
-# you can store your own data files in the same path under your project:
-# "assets/lib/valine/emoji/"
-emoji = ""
-comment_count = true
-
-# FixIt 0.2.13 | NEW
-# FixIt 0.2.16 | CHANGED Waline comment config (https://waline.js.org)
-[params.comment.waline]
-enable = false
-server_url = ""
-pageview = false # FixIt 0.2.15 | NEW
-emoji = [ "//unpkg.com/@waline/emojis@1.1.0/weibo" ]
-meta = [
-  "nick",
-  "mail",
-  "link"
-]
-required_meta = []
-login = "enable"
-word_limit = 0
-page_size = 10
-image_uploader = false # FixIt 0.2.15 | NEW
-highlighter = false # FixIt 0.2.15 | NEW
-comment = false # FixIt 0.2.15 | NEW
-tex_renderer = false # FixIt 0.2.16 | NEW
-search = false # FixIt 0.2.16 | NEW
-recaptcha_v3_key = "" # FixIt 0.2.16 | NEW
-turnstile_key = "" # FixIt 0.3.8 | NEW
-reaction = false
-
-# FixIt 0.2.18 | NEW
-# Facebook comment config (https://developers.facebook.com/docs/plugins/comments)
-[params.comment.facebook]
-enable = false
-width = "100%"
-num_posts = 10
-app_id = ""
-language_code = ""
-
-# Telegram comments config (https://comments.app)
-[params.comment.telegram]
-enable = false
-site_id = ""
-limit = 5
-height = ""
-color = ""
-colorful = true
-dislikes = false
-outlined = false
-
-# Commento comment config (https://commento.io)
-[params.comment.commento]
-enable = false
-
-# Utterances comment config (https://utteranc.es)
-[params.comment.utterances]
-enable = false
-# owner/repo
-repo = ""
-issue_term = "pathname"
-label = ""
-light_theme = "github-light"
-dark_theme = "github-dark"
-
-# FixIt 0.2.13 | NEW Twikoo comment config (https://twikoo.js.org/)
-[params.comment.twikoo]
-enable = false
-env_id = ""
-region = ""
-path = ""
-visitor = true
-comment_count = true
-# FixIt 0.2.17 | CHANGED enable lightgallery support
-lightgallery = false
-# FixIt 0.2.17 | NEW enable Katex support
-katex = false
-
-# FixIt 0.2.14 | NEW Giscus comments config
-[params.comment.giscus]
-enable = true
-repo = "shimoxi123/blog"
-repo_id = "R_kgDOPgqJrQ"
-category = "Announcements"
-category_id = "DIC_kwDOPgqJrc4C2-9O"
-mapping = "pathname"
-origin = "https://giscus.app"
-strict = "1"
-term = ""
-reactions_enabled = "1"
-emit_metadata = "0"
-input_position = "top"
-lang = "zh-CN"
-light_theme = "light"
-dark_theme = "dark"
-lazy_load = true
-
-# 外观变量（[params.appearance]）
-# 说明：主题在 function/scss-vars.html 里已给出很好的中文默认值，未设置即为默认：
-#   字体 = system-ui, -apple-system, ..., PingFang SC, Microsoft YaHei UI, ...
-#   字号 = 16px   全局圆角 = 6px   链接色 = #161209 / dark #b3bdcb
-# 所以这里只覆盖需要调整的项，其余保持默认。
-[params.appearance]
-# 与 assets/scss/custom.scss 中卡片/图片的 0.5rem 圆角保持一致
-global_border_radius = "8px"
-# 需要换字体/字号/主色时取消注释（颜色只支持 hex 或 rgba(...)）
-# global_font_family = "'Noto Sans SC', 'PingFang SC', system-ui, sans-serif"
-# global_font_size = "16px"
-# global_link_color = "#1a73e8"
-# global_link_color_dark = "#6cb6ff"
-
-# Third-party library config
-[params.library]
-
-[params.library.css]
-# someCSS = "some.css"
-# located in "assets/"
-# Or
-# someCSS = "https://cdn.example.com/some.css"
-
-[params.library.js]
-# someJavascript = "some.js"
-# located in "assets/"
-# Or
-# someJavascript = "https://cdn.example.com/some.js"

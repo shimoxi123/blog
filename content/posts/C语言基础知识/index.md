@@ -1,6 +1,7 @@
 ---
 title: "C语言基础知识"
 date: 2025-09-21T16:30:00+08:00
+lastmod: 2025-09-21T16:30:00+08:00
 url: "/2025/09/21/16"
 draft: false
 description: "C语言入门基础知识，包含语法、数据类型、控制结构等核心概念"
@@ -14,6 +15,8 @@ categories:
   - "编程语言"
 summary: "C语言入门基础知识，包含语法、数据类型、控制结构等核心概念"
 featured_image_preview: "https://img.san3.cn/img/fa46a0757f3ce26e.webp"
+seo:
+  images: ["https://img.san3.cn/img/fa46a0757f3ce26e.webp"]
 images:
   - "https://img.san3.cn/img/fa46a0757f3ce26e.webp"
 ---

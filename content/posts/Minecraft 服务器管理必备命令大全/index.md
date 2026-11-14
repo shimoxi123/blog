@@ -1,6 +1,7 @@
 ---
 title: "Minecraft 服务器管理必备命令大全"
 date: 2025-10-17T14:30:00+08:00
+lastmod: 2025-10-17T14:30:00+08:00
 url: "/2025/10/17/14"
 draft: false
 description: "系统整理 Minecraft Java 版服务端最常用的原版命令：权限与封禁、白名单、运行控制、传送、物品、世界设置、游戏规则（含 1.21.11 起的 snake_case 新命名对照）、目标选择器和服务端配置速查，无需任何插件即可管理服务器。"
@@ -16,11 +17,10 @@ categories:
   - "我的世界"
 summary: "系统整理 Minecraft Java 版服务端最常用的原版命令：权限与封禁、白名单、运行控制、传送、物品、世界设置、游戏规则（含 1.21.11 起的 snake_case 新命名对照）、目标选择器和服务端配置速查，无需任何插件即可管理服务器。"
 featured_image_preview: "/posts/image.svg"
-params:
-  disclaimer:
-    content: ''
-    enable: true
-    type: ai
+seo:
+  images: ["/posts/image.svg"]
+ai: true
+hidden_from_home_page: true
 ---
 > [!TIP]
 > 本文只讲 **Java 版原版命令**，不需要装任何插件或 mod，纯净服、插件服、整合包服务器通用。

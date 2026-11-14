@@ -1,6 +1,7 @@
 ---
 title: "MarkDown语法大全"
 date: 2025-07-14T18:00:00+08:00
+lastmod: 2025-07-14T18:00:00+08:00
 description: "Markdown是一种轻量级的标记语言，广泛用于编写文档、博客和README文件。本文将介绍Markdown的基本语法和常用格式，帮助你快速上手使用Markdown进行文本编辑。"
 url: "/2025/07/14/18"
 draft: false
@@ -11,6 +12,8 @@ tags:
 categories:
   - "语法"
 featured_image_preview: "https://img.san3.cn/img/5d34bd857ca77716.webp"
+seo:
+  images: ["https://img.san3.cn/img/5d34bd857ca77716.webp"]
 images:
   - "https://img.san3.cn/img/5d34bd857ca77716.webp"
 summary: "Markdown是一种轻量级的标记语言，广泛用于编写文档、博客和README文件。本文将介绍Markdown的基本语法和常用格式，帮助你快速上手使用Markdown进行文本编辑。"

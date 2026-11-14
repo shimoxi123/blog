@@ -1,5 +1,5 @@
 ---
-# 文章标题，自动使用文件名（去掉扩展名）并转为标题风格
+# 文章标题
 title: '{{ replace .File.ContentBaseName "-" " " | title }}'
 # 文章副标题，显示在标题之下；留空则不显示
 subtitle: ''
@@ -7,10 +7,10 @@ subtitle: ''
 date: '{{ .Date }}'
 # 最后修改日期，留空则沿用构建时的文件修改时间或 Git 提交时间
 lastmod: ''
-# 文章唯一别名，留空则 Hugo 根据标题自动生成 slug
-slug: ''
+# 文章唯一别名，留空则 Hugo 根据标题自动生成 url
+url: '/000'
 # 是否为草稿，true 时仅用 `hugo --buildDrafts` 才会渲染
-draft: false
+draft: true
 # 文章描述，同时用于 SEO meta description 和首页列表摘要
 description: ''
 # 关键词，逗号分隔；用于 SEO meta keywords

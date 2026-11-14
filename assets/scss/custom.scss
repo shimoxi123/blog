@@ -1,59 +1,75 @@
-// ===== 首页文章列表：双列卡片布局 =====
-
-.home.posts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-
-  // 非文章元素（个人资料、内容块、分页器）占满整行
-  & > :not(article) {
-    grid-column: 1 / -1;
-  }
-
-  .summary {
-    padding-block: 0;
-    border: 1px solid var(--fi-global-border-color);
-    border-radius: 0.5rem;
-    overflow: hidden;
-
-    // 移除原来的斜线分隔符
-    &:not(:last-of-type)::after {
-      display: none;
-    }
-
-    .featured-image-preview {
-      margin: 0;
-      border-radius: 0;
-      aspect-ratio: auto 16 / 9;
-    }
-
-    // 图片下方的内容区域加内边距
-    .single-title {
-      margin: 0.75rem 1rem 0.25rem;
-    }
-
-    .post-meta {
-      padding-inline: 1rem;
-    }
-
-    .content {
-      padding-inline: 1rem;
-      margin-top: 0.3rem;
-    }
-
-    .post-footer {
-      padding: 0.5rem 1rem 0.75rem;
-      margin-block: 0;
-    }
+// ===== 首页双列断点：1440px → 768px =====
+// 主题把双列写死在 media('xl')（≥1440px），无法用配置改；这里只在 768–1439.9px 区间
+// 把卡片容器变成两列（卡片保持主题的「上图下文」竖版），≥1440px 仍是主题原生的横向双列卡片。
+@media only screen and (min-width: 768px) and (max-width: 1439.9px) {
+  .home.posts[data-posts-columns='2'] .home-posts:has(.summary-body) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-// 窄屏降级为单列
-@media (max-width: 768px) {
-  .home.posts {
-    grid-template-columns: 1fr;
+// ===== /ai/ 页的 AI 文章卡片 =====
+// 短代码 layouts/_shortcodes/ai-posts.html 输出；用 #content 提权重，抹掉正文默认排版。
+#content .ai-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+#content .ai-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--fi-global-border-color);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--fi-global-background-color);
+}
+
+#content .ai-card-media {
+  display: block;
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
+}
+
+#content .ai-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem 1rem;
+}
+
+#content .ai-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#content .ai-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.85em;
+  color: var(--fi-global-font-secondary-color);
+}
+
+#content .ai-card-desc {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--fi-global-font-secondary-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 // ===== 友链页：麻将牌卡片底色跟随主题背景色 =====
@@ -82,6 +98,19 @@
   }
 }
 
+// ===== 正文图片：不带 caption 的 image 短代码独占一行、左对齐 =====
+// image 短代码不带 caption 时只输出内联的 <a><img></a>，若它紧跟在文字后面
+// 就会和文字挤在同一行里（文字跑到图片左下角）。这里按块级处理，
+// 表现与带 caption 的 figure 一致；百分比 width 仍相对整行宽度计算。
+#content > a.lightgallery,
+#content p > a.lightgallery,
+#content li > a.lightgallery {
+  display: block;
+  margin: 1rem 0;
+  text-align: left;
+  line-height: 0;
+}
+
 // ===== 用 image 短代码按百分比缩小的图片：按原始比例缩放 =====
 // 主题会给带 width 的图片一并输出原始 height 属性，两者同时生效会拉伸图片，
 // 这里显式 height: auto 让高度跟随宽度（仅影响显式写了百分比宽度的图片）。
@@ -101,9 +130,5 @@
   font-weight: 600;
 }
 
-.md-heading-demo[data-level="1"] { font-size: 1.75em; }
-.md-heading-demo[data-level="2"] { font-size: 1.5em; }
-.md-heading-demo[data-level="3"] { font-size: 1.25em; }
-.md-heading-demo[data-level="4"] { font-size: 1.1em; }
-.md-heading-demo[data-level="5"] { font-size: 1em; }
-.md-heading-demo[data-level="6"] { font-size: 0.9em; }
+// 整行"石墨烯积木 收录于 xxx"都不显示
+.post-meta .post-meta-line:first-child { display: none; }

@@ -1,6 +1,7 @@
 ---
 title: "领免费服务器教程"
 date: 2025-08-07T19:14:00+08:00
+lastmod: 2025-08-07T19:14:00+08:00
 url: "/2025/08/07/19/"
 draft: false
 description: "本文介绍了如何申请和使用免费的云服务器，并提供了详细的配置步骤和注意事项。"
@@ -15,10 +16,11 @@ categories:
   - "白嫖"
 summary: "本文介绍了如何申请和使用免费的云服务器，并提供了详细的配置步骤和注意事项。"
 featured_image_preview: "https://img.san3.cn/img/988e8ce36cdd8570.webp"
+seo:
+  images: ["https://img.san3.cn/img/988e8ce36cdd8570.webp"]
 images:
   - "https://img.san3.cn/img/988e8ce36cdd8570.webp"
 ---
-
 ## 前言
 
 教程分为上下两篇，上篇介绍如何申请免费的云服务器，下篇介绍如何使用免费的云服务器搭建我的世界整合包服务器。

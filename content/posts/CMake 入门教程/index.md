@@ -1,6 +1,7 @@
 ---
 title: "CMake 入门教程"
 date: 2026-09-26T14:00:00+08:00
+lastmod: 2026-09-26T14:00:00+08:00
 url: "/001"
 draft: false
 description: "CMake 是跨平台 C/C++ 项目最主流的构建工具。本文从零讲解 CMake 的核心概念、常用命令和目录组织方式，带你写出第一个可编译、可复用的 CMakeLists.txt。"
@@ -15,9 +16,11 @@ categories:
   - "教程"
 summary: "CMake 是跨平台 C/C++ 项目最主流的构建工具。本文从零讲解 CMake 的核心概念、常用命令和目录组织方式，带你写出第一个可编译、可复用的 CMakeLists.txt。"
 featured_image: "featured-image.png"
-featured_image_preview: "featured-image.png"
+seo:
+  images: ["featured-image.png"]
+ai: true
+hidden_from_home_page: false
 ---
-
 <!-- more -->
 
 ## 一、前言
@@ -43,9 +46,9 @@ brew install cmake ninja
 cmake --version
 ```
 
-{{< admonition tip >}}
-本篇示例统一用 Ninja 作为生成器（比 Make 快），用 Make 也完全一样，把 `-G Ninja` 去掉即可。
-{{< /admonition >}}
+> [!note]
+> 本篇示例统一用 Ninja 作为生成器（比 Make 快），用 Make 也完全一样，把 `-G Ninja` 去掉即可。
+>
 
 ## 三、核心概念
 
@@ -57,9 +60,9 @@ cmake --version
 | 构建目录（build） | 存放生成结果，习惯单独建 `build/`，不污染源码 |
 | `PRIVATE` / `PUBLIC` | 依赖的作用范围，决定要不要传给下游 |
 
-{{< admonition info "一句话理解" >}}
-CMake 只做两件事：**定义 target**，以及**告诉 target 依赖谁**。
-{{< /admonition >}}
+> [!note]
+> CMake 只做两件事：**定义 target**，以及**告诉 target 依赖谁**。
+>
 
 ### 构建流程
 
@@ -124,9 +127,9 @@ cmake --build build       # 编译
 ./build/hello
 ```
 
-{{< admonition note >}}
-推荐始终用 `cmake -B build` + `cmake --build build` 这两条命令，它对所有生成器都通用，不需要 `cd build && make`。
-{{< /admonition >}}
+> [!note]
+> 推荐始终用 `cmake -B build` + `cmake --build build` 这两条命令，它对所有生成器都通用，不需要 `cd build && make`。
+> 
 
 ## 五、多文件与子目录
 
@@ -177,9 +180,8 @@ target_link_libraries(calc PRIVATE math)   # 自动带上 math 的头文件路�
 
 `add_library` 的 `STATIC` 是静态库（`.a`/`.lib`），`SHARED` 是动态库（`.so`/`.dll`）。
 
-{{< admonition warning >}}
-`PUBLIC` 的头文件目录会随 `target_link_libraries` 自动传给使用方，这正是为什么 `calc` 不需要再写一次 `target_include_directories`。作用域用错是新手最常见的坑：只给自己用写 `PRIVATE`，接口暴露给下游写 `PUBLIC`。
-{{< /admonition >}}
+> [!warning]
+> `PUBLIC` 的头文件目录会随 `target_link_libraries` 自动传给使用方，这正是为什么 `calc` 不需要再写一次 `target_include_directories`。作用域用错是新手最常见的坑：只给自己用写 `PRIVATE`，接口暴露给下游写 `PUBLIC`。
 
 ## 七、引入第三方库
 

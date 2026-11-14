@@ -14,6 +14,8 @@ categories:
   - '服务器'
 summary: '国内未备案域名无法直接访问国内服务器，通过 Cloudflare Tunnel 快速实现免备案、免公网 IP 的域名直达内网 Web 服务。'
 featured_image_preview: "/posts/image.svg"
+seo:
+  images: ["/posts/image.svg"]
 comment: true
 repost:
   enable: false
@@ -36,8 +38,11 @@ https://example.com
 
 
 创建隧道,隧道名称随便 操作系统选择自己的我的是Debian
+
 在服务器上依次运行前两条命令 连接状态显示连接成功就好了
+
 {{< image src="img/2.png" alt="安装并运行" width="50%" >}}
+
 {{< image src="img/连接成功.png" alt="连接成功" width="40%" >}}
 
 在操作中选择配置 > 通过公共主机名将本地应用程序发布到互联网

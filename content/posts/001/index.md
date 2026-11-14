@@ -2,6 +2,7 @@
 title: "文章标题"
 subtitle: "文章副标题"
 date: 2026-02-23T19:36:15+08:00
+lastmod: 2026-02-23T19:36:15+08:00
 draft: true
 description: "文章描述"
 comment: true
@@ -12,21 +13,24 @@ categories:
   - 分类
 summary: "文章摘要"
 featured_image_preview: "/image.png"
+seo:
+  images: ["image.png"]
 featured_image: "/image.png"
-
+ai: true
+hidden_from_home_page: false
 
 # See details front matter: https://fixit.lruihao.cn/documentation/content-management/introduction/#front-matter
 ---
 more之前的内容
 <!--more-->
 
-```c {mode="simple", maxShownLines=5}
-mode="mac" classic simple
+```c {mode="simple", max_shown_lines=5}
 
 int main() {
     printf("Hello, World!");
     return 0;
 }
+mode="simple", max_shown_lines=5
 ```
 
 
@@ -35,7 +39,7 @@ int main() {
     printf("Hello, World!");
     return 0;
 }
-{mode="mac", linenos=true, hl_lines="2-3"}
+mode="mac", linenos=true, hl_lines="2-3"
 ```
 
 # 一级标题
@@ -65,7 +69,7 @@ def hello_world():
     print("Hello, World!")
 ```
 
-{{< image src="/images/image.webp" caption="图片描述" >}}
+![这是图片](/image.png "图片")
 
 
 这篇文章展示了 [**FixIt 风格的 Markdown**]^(FixIt Flavored Markdown) 扩展语法。
@@ -1067,7 +1071,7 @@ const msg = ref('Hello World!')
 
 呈现的输出如下所示：
 
-```vue {.line-wrapping, name="App.vue", title="Hello World", maxShownLines=11, linenos=false, hl_lines=[4,"8-9"]}
+```vue {.line-wrapping, name="App.vue", title="Hello World", max_shown_lines=11, linenos=false, hl_lines=[4,"8-9"]}
 <script setup>
 import { ref } from 'vue'
 

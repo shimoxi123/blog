@@ -1,0 +1,32 @@
+{{- /* 列出所有 ai: true 的文章（带封面卡片） */ -}}
+{{- $pages := where site.RegularPages "Params.ai" true -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- with $pages -}}
+  <div class="ai-cards">
+    {{- range . -}}
+      {{- $p := . -}}
+      {{- $cover := dict "Page" $p "Preview" true "Build" true | partial "function/get-cover.html" -}}
+      <article class="ai-card">
+        {{- with $cover.URL -}}
+          <a class="ai-card-media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ . }}" alt="{{ $p.LinkTitle }}" loading="lazy" decoding="async">
+          </a>
+        {{- end -}}
+        <div class="ai-card-body">
+          <a class="ai-card-title" href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a>
+          <div class="ai-card-meta">
+            <time datetime="{{ $p.Date.Format `2006-01-02` }}">{{ $p.Date.Format "2006-01-02" }}</time>
+            {{- with $p.Params.categories -}}
+              <span class="ai-card-cat">{{ delimit . " / " }}</span>
+            {{- end -}}
+          </div>
+          {{- with $p.Summary -}}
+            <p class="ai-card-desc">{{ . | plainify | htmlUnescape | truncate 80 }}</p>
+          {{- end -}}
+        </div>
+      </article>
+    {{- end -}}
+  </div>
+{{- else -}}
+  <p>暂无 AI 生成的公开文章。</p>
+{{- end -}}

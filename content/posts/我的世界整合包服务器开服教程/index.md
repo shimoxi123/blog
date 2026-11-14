@@ -1,6 +1,7 @@
 ---
 title: "我的世界整合包服务器开服教程"
 date: 2025-08-08T00:59:35+08:00
+lastmod: 2025-08-08T00:59:35+08:00
 url: "/2025/08/08/00"
 draft: false
 description: "本文介绍了如何使用免费的云服务器来搭建我的世界整合包服务器，并提供了详细的配置步骤和注意事项。"
@@ -14,8 +15,12 @@ categories:
   - "我的世界"
 summary: "本文介绍了如何使用免费的云服务器来搭建我的世界整合包服务器，并提供了详细的配置步骤和注意事项。"
 featured_image_preview: "https://img.san3.cn/img/MCV_SummerDrop_Hero_DotNet_Homepage_1920x1080.webp"
+seo:
+  images: ["https://img.san3.cn/img/MCV_SummerDrop_Hero_DotNet_Homepage_1920x1080.webp"]
 images:
   - "https://img.san3.cn/img/MCV_SummerDrop_Hero_DotNet_Homepage_1920x1080.webp"
+ai: true
+hidden_from_home_page: false
 ---
 ## 需要准备的东西
 - 一台免费的云服务器（可以参考我的<a href="https://www.san3.cn/2025/08/07/19/" title="点击查看">上一篇博客</a>来获取一个免费的云服务器）
@@ -118,5 +123,3 @@ images:
 
 #### 有问题可以私信我
 我的邮箱：boke@shimoxi.dpdns.org
-
-[def]: ttps://example.co
