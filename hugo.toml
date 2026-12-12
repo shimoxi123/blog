@@ -713,7 +713,7 @@ cache_remote = true
 optimise = true
 # A list of image file names or patterns to exclude from optimisation.
 # Example: `["no-optimize.jpg", "*.tiff", "images/exclude-*.webp"]`
-black_list = ["*yt-blog.top*"]
+black_list = ["*fgx0.cn*"]
 
 # Image watermark configuration.
 # Applied to content images and featured images. Enabling the watermark
